@@ -4,6 +4,8 @@ A Streamlit-based AI research workflow that turns a broad topic into a structure
 
 This is a practical reference project for **AI-assisted research automation**, not just a chatbot UI.
 
+It started as the project from the Zero To Mastery course [Build a ChatGPT Deep Research Clone with Streamlit](https://zerotomastery.io/courses/chatgpt-deep-research-clone/) by Diogo Resende. This version adds a cap on research rounds and checks on the model's JSON output.
+
 ## Workflow
 
 ```text
@@ -90,17 +92,6 @@ To convert this into a stronger production-grade system:
 - add export to PDF/DOCX
 - add auth and user workspaces
 - add tests around JSON parsing and workflow transitions
-
-## Resume positioning
-
-This project supports claims around:
-
-- AI-assisted research automation
-- tool-using LLM workflows
-- planning/evaluation loops
-- report generation
-- workflow orchestration
-- productizing LLM workflows beyond simple chat
 
 ## Repository status
 

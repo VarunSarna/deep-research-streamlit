@@ -19,8 +19,7 @@ os.environ["OPENAI_API_KEY"] = openai_api_key
 client = OpenAI()
 
 # --- Configuration ---
-MODEL = "gpt-4.1"
-MODEL_MINI = "gpt-4.1-mini"
+MODEL = "gpt-6-luna"
 TOOLS = [{"type": "web_search"}]
 MAX_RESEARCH_ITERATIONS = 5
 
@@ -75,11 +74,11 @@ The goal of the questions is to understand the intended purpose, audience, scope
 Reply only with the questions.
 """
     clarify = client.responses.create(
-        model=MODEL_MINI,
+        model=MODEL,
         input=prompt,
         instructions=developer_message,
     )
-    questions = clarify.output[0].content[0].text.split("\n")
+    questions = clarify.output_text.split("\n")
     return [q.strip() for q in questions if q.strip()]
 
 
@@ -94,7 +93,7 @@ Output valid JSON only in this format:
         input=prompt,
         instructions=developer_message,
     )
-    text = goal_and_queries.output[0].content[0].text
+    text = goal_and_queries.output_text
     plan = parse_json_response(text, "OpenAI returned invalid JSON while generating the research plan.")
     return plan["goal"], plan["queries"]
 
@@ -108,8 +107,7 @@ def run_search(q):
     )
     return {
         "query": q,
-        "resp_id": web_search.output[1].id if len(web_search.output) > 1 else None,
-        "research_output": web_search.output[1].content[0].text if len(web_search.output) > 1 else web_search.output[0].content[0].text,
+        "research_output": web_search.output_text,
     }
 
 
@@ -123,7 +121,7 @@ def evaluate(collected, goal):
         ],
         instructions=developer_message,
     )
-    return "yes" in review.output[0].content[0].text.lower()
+    return "yes" in review.output_text.lower()
 
 
 def get_more_queries(collected, goal):
@@ -135,7 +133,7 @@ def get_more_queries(collected, goal):
         ],
         instructions=developer_message,
     )
-    text = more_searches.output[0].content[0].text
+    text = more_searches.output_text
     queries = parse_json_response(text, "OpenAI returned invalid JSON while generating additional queries.")
     if isinstance(queries, dict):
         queries = queries.get("queries", [])
@@ -160,7 +158,7 @@ def write_report(goal, collected):
         ],
         instructions=developer_message,
     )
-    return report.output[0].content[0].text
+    return report.output_text
 
 
 # --- Streamlit App Flow ---
